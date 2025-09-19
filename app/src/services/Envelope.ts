@@ -1,7 +1,32 @@
+import { Command } from "./Command";
+
+/**
+ * Think: Message container.
+ */
 export default interface Envelope {
-    senderId?: string,
-    destinationId?: string,
+
+    type: Command,
+
     payload: any,
+
+    /**
+     * @remarks
+     * - It should be set/overriden by the server.
+     */
+    senderId?: string,
+
+    /**
+     * - Set by the sender.
+     */
+    destinationId?: string,
+
+    /**
+     * @remarks
+     * - It should be set by the client and copied by the server.
+     */
+    correlationId?: string,
+    //replyWith?: string,
+    //inReplyTo?: string,
 }
 
 export class Envelopes {

@@ -21,7 +21,7 @@ test('SessionManager', async t => {
 
     t.comment('Message passing: Bob sends a message to Alice. Alice sees the message.');
     const received = withResolvers<any>();
-    const timelyReceived = withTimeout(60 * 1000, received);
+    const timelyReceived = withTimeout(1000, received);
 
     const testPayload = 'hi';
 

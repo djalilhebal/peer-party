@@ -1,4 +1,4 @@
-export const Role = {
-    OWNER: 'OWNER',
-    VIEWER: 'VIEWER',
-} as const;
+export enum Role {
+    OWNER = 'OWNER',
+    VIEWER = 'VIEWER',
+}

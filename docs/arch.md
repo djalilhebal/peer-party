@@ -24,6 +24,8 @@ Structure:
             <MessageInput>
 ```
 
+![PeerParty wireframe](peerparty.excalidraw.svg)
+
 
 ## Messaging
 

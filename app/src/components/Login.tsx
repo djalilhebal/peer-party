@@ -7,6 +7,9 @@ const rolesOptions = [
     {value: Role.VIEWER, content: 'Join'},
 ];
 
+/**
+ * Boarding page?
+ */
 export default function Login({setVideoInfo}: any) {
     const [formData, setFormData] = useState(function getInitialFormData() {
         return {
@@ -19,7 +22,7 @@ export default function Login({setVideoInfo}: any) {
     
             // See rolesOptions
             // if roomCode was found in the URL, assume we are viewer; else, we are owner.
-            role: '',
+            role: Role.OWNER,
     
             /**
              * validated by the Owner, can't be changed (for now).
@@ -54,7 +57,7 @@ export default function Login({setVideoInfo}: any) {
     function handleSubmit(e: any) {
         e.preventDefault();
 
-        console.info(formData);
+        console.log('Start', formData);
         setVideoInfo(info.videoInfo);
     }
 
@@ -92,16 +95,16 @@ export default function Login({setVideoInfo}: any) {
         <form onSubmit={handleSubmit}>
             <h1>Peer Party</h1>
 
-            <label className="debug">
-                My PeerJS ID
-                <input id="myRemoteKey" readOnly={true} />
-            </label>
+            <aside>
+                Required fields are marked with an asterisk (*).
+            </aside>
 
             <hr />
 
             <RadioCardGroup
                 name="role"
                 radios={rolesOptions}
+                defaultValue={formData.role}
                 onSelected={handleRoleSelect}
             />
 

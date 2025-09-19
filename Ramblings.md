@@ -2,6 +2,10 @@
 
 - Twitch itself uses IRC or at least an IRC-compatible/IRC-extended protocol.
 
+- We could use MQTT LWT(?) or PeerJS disconnect events to know when someone goes offline.
+
+- Window events can be used to know when someone is away.
+
 
 ## Getting started
 
@@ -84,12 +88,10 @@ Could use:
 ## Uses / Could use
 
 - Observer pattern.
+
 - PRC-ish pattern.
 
 - We could use JSON-RPC and document it with OpenRPC.
-
-* Why Vite?
-    + [ ] READ: https://semaphoreci.com/blog/vite
 
 ### PeerJS
 
@@ -246,7 +248,6 @@ Not important.
 Maybe show a crossed-out eye icon to signify that the participant has tabbed out for example.
 
 ```js
-// add to App
 useEffect(() => {
     /**
      * AWAY

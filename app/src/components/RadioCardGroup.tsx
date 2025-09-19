@@ -22,8 +22,11 @@ import { useState } from 'react';
  * />
  *
  */
-export default function RadioCardGroup({radios, onSelected}: RadioCardGroupProps) {
-    const [selectedRadio, setSelectedRadio] = useState<RadioCardOption | null>(null);
+export default function RadioCardGroup({radios, defaultValue, onSelected}: RadioCardGroupProps) {
+    const [selectedRadio, setSelectedRadio] = useState<RadioCardOption | null>(() => {
+        // XXX: Should warn or throw if the defaultValue is not found?
+        return radios.find(x => x.value === defaultValue) || null;
+    });
 
     function handleSelected(x: RadioCardOption) {
         setSelectedRadio(x);
@@ -64,6 +67,7 @@ export interface RadioCardOption {
 
 interface RadioCardGroupProps {
     name: string;
+    defaultValue: any,
     radios: RadioCardOption[]
     onSelected: (x: RadioCardOption) => void
 }

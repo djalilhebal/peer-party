@@ -25,9 +25,21 @@ export default class VideoManager {
             this.videoEl.play();
         }
 
-        this.videoEl.currentTime = newState.position;
+        // We don't want the user to feel an "abrupt" change.
+        // Imagine Ciel is at 10:25.7 and Alice tells him to sync to 10:26.1.
+        // In this scenario, Ciel should not seek.
+        // Kinda a quality of life check.
+        const shouldSeek = !isCloseEnough(newState.position, this.videoEl.currentTime);
+        if (shouldSeek) {
+            // XXX: Maybe replace `.currentTime = position` with `.fastSeek(position)`
+            this.videoEl.currentTime = newState.position;
+        }
 
         return true;
     }
 
+}
+
+function isCloseEnough(newT: number, currentT: number, diffMillis = 1000) {
+    return Math.abs(newT - currentT) < diffMillis;
 }
